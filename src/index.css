@@ -22,7 +22,7 @@
   --animate-marcar: marcar 7s ease-in-out infinite;
   --animate-pulso: pulso 3.5s ease-in-out infinite;
 
-  @keyframes entrar { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes entrar { from { transform: translateY(14px); } }
   /* A lupa passeia pelo rosto e pelo livro. */
   @keyframes lupa { 0%, 22%, 100% { transform: none; } 45%, 62% { transform: translate(-108px, 112px) rotate(-8deg); } 80% { transform: translate(-30px, 40px) rotate(-3deg); } }
   /* A linha do livro é marcada quando a lupa chega nela. */
@@ -32,8 +32,8 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; }
-  body { color-scheme: light; @apply bg-white font-texto text-lg leading-normal font-semibold text-tinta; }
+  html { color-scheme: light; scroll-padding-top: 12px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-texto text-lg leading-normal font-semibold text-tinta; }
   h1, h2, h3 { @apply font-titulo font-extrabold; }
   h1, h2 { text-wrap: balance; }
   :focus-visible { outline: 3px solid var(--color-coral); outline-offset: 3px; }
@@ -64,7 +64,7 @@ details { interpolate-size: allow-keywords; }
 summary::-webkit-details-marker { display: none; }
 
 dialog[open] { animation: entrar .25s ease-out; }
-dialog::backdrop { background: rgb(43 27 77 / .8); }
+dialog::backdrop { background: rgb(43 27 77 / .82); backdrop-filter: blur(3px); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
